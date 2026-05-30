@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Платформа развития цифровых навыков</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Платформа развития цифровых навыков</h1>
+    <p>Прототип интерфейса для работы с навыками SFIA9, профилями и аналитикой.</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Справочник навыков SFIA9</h2>
+      <div class="row">
+        <input id="search" placeholder="Например: данные, проект, безопасность" />
+        <button onclick="loadSkills()">Найти</button>
+      </div>
+      <table id="skills-table">
+        <thead><tr><th>Код</th><th>Навык</th><th>Категория</th><th>Описание</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <section class="card">
+      <h2>Профилирование навыков</h2>
+      <p>Создание пользовательского навыка на основе нескольких стандартных навыков.</p>
+      <textarea id="profile-json" rows="9">{
+  "newCode": "ANPR",
+  "newName": "Аналитик проекта",
+  "newScope": "Пользовательский профиль навыка",
+  "operands": [
+    {"code":"PRMG", "level":4, "type":"STANDARD"},
+    {"code":"REQM", "level":4, "type":"STANDARD"}
+  ]
+}</textarea>
+      <button onclick="createProfile()">Создать профиль</button>
+      <pre id="profile-result"></pre>
+    </section>
+    <section class="card">
+      <h2>Аналитический компонент</h2>
+      <textarea id="vacancy" rows="5">Нужен специалист для управления проектами, анализа требований, проектирования систем и работы с данными.</textarea>
+      <button onclick="matchVacancy()">Сопоставить с навыками</button>
+      <table id="match-table">
+        <thead><tr><th>Код</th><th>Навык</th><th>Jaccard</th><th>Cosine</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
